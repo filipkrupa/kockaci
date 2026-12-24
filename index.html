@@ -4,5 +4,5 @@ if(!k){m.textContent='Toto je súkromná stránka. Otvor celý odkaz aj s kľú�
 try{const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0)),key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
 const get=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw new Error(r.status);const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))};
 const C={};window.__a=n=>C[n]||(C[n]=(async()=>{const x=window.MAPA[n];if(!x)throw new Error('chyba '+n);return URL.createObjectURL(new Blob([await get('a/'+x[0])],{type:x[1]}))})().catch(e=>{delete C[n];throw e}));
-const z=await get('app.bin',{cache:'no-cache'}),t=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();document.open();document.write(t);document.close()}catch(e){m.textContent='Nepodarilo sa otvoriť. Skontroluj, či je odkaz celý, alebo skús novší prehliadač.'}})()
+const z=await get('app.bin',{cache:'no-cache'}),t=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();document.open();document.write(t);document.close()}catch(e){try{localStorage.removeItem(S)}catch(x){}m.textContent='Nepodarilo sa otvoriť. Skontroluj, či je odkaz celý, alebo skús novší prehliadač.'}})()
 </script></body></html>
